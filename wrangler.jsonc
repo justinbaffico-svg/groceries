@@ -6,6 +6,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist-demo",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // The offline service worker fetches /index.html directly; don't redirect it to /.
+    "html_handling": "none"
   }
 }
