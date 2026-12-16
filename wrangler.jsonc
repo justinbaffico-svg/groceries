@@ -1,0 +1,11 @@
+// Static, server-free demo of the app on Cloudflare Workers (assets only).
+// Build it with `npm run build:demo`, then deploy with `npm run deploy:demo`.
+// Your own self-hosted copy does not use this file; see SELF-HOSTING.md.
+{
+  "name": "groceries-demo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist-demo",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "groceries",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-sw.mjs",
+    "build:demo": "vite build --mode demo --outDir dist-demo && node scripts/build-sw.mjs dist-demo && node scripts/demo-headers.mjs",
+    "deploy:demo": "npm run build:demo && npx --yes wrangler@4.173.1 deploy",
+    "start": "node server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "icons": "node scripts/make-icons.mjs",
+    "test:e2e": "node test/e2e-offline.mjs webkit && node test/e2e-offline.mjs chromium"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "^6.1.2",
+    "playwright-core": "^1.61.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  },
+  "description": "A shared grocery list that sorts in aisle order, plans meals and keeps working offline. Self-host for one household.",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justinbaffico-svg/groceries.git"
+  }
+}
