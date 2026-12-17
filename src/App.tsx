@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type RefObject } from 'react';
-import { getMeta, getVersion, hasData, pendingCount, resetLocal, setMe, subscribe } from './lib/db.ts';
+import { getMeta, getVersion, hasData, isSaving, pendingCount, resetLocal, setMe, subscribe } from './lib/db.ts';
 import { DEMO, REPO_URL } from './demo.ts';
 import { remainingCount, useData } from './lib/data.ts';
 import { getSyncStatus, signIn, subscribeSync, syncNow } from './lib/sync.ts';
@@ -390,6 +390,8 @@ function SyncPill() {
   const sync = useSyncExternalStore(subscribeSync, getSyncStatus);
   useSyncExternalStore(subscribe, getVersion);
   const pending = pendingCount();
+  // "waiting" promises the edit is stored on this phone, so say "saving" until it is.
+  const queued = isSaving() ? 'saving' : `${pending} waiting`;
   const last = getMeta().lastSyncedAt;
   let label: string;
   let cls = 'pill';
@@ -402,16 +404,16 @@ function SyncPill() {
     );
   }
   if (sync.status === 'auth') {
-    label = pending ? `Sign in · ${pending} waiting` : 'Sign in';
+    label = pending ? `Sign in · ${queued}` : 'Sign in';
     cls += ' warn';
   } else if (sync.status === 'syncing') {
     label = 'Syncing';
     cls += ' busy';
   } else if (sync.status === 'offline' || sync.status === 'error') {
-    label = pending ? `Offline · ${pending} waiting` : 'Offline';
+    label = pending ? `Offline · ${queued}` : 'Offline';
     cls += ' warn';
   } else if (pending) {
-    label = `${pending} waiting`;
+    label = isSaving() ? 'Saving' : queued;
     cls += ' warn';
   } else {
     label = last ? `Synced ${formatTime(last)}` : 'Synced';

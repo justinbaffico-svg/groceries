@@ -107,10 +107,26 @@ export function commit(changes: Change[]): void {
     applyLocal(op);
     outbox.push(op);
   }
-  void setMany([['outbox', outbox], ['meta', meta]], idb);
+  persistOutbox();
   scheduleSave();
   bump();
   for (const fn of changeListeners) fn();
+}
+
+// Edits count as safe only once IndexedDB has committed them. A browser can
+// drop a write that is still in progress when the app is closed.
+let outboxWrites = 0;
+function persistOutbox() {
+  outboxWrites += 1;
+  void setMany([['outbox', outbox], ['meta', meta]], idb).finally(() => {
+    outboxWrites -= 1;
+    bump();
+  });
+}
+
+/** True while queued edits are still being written to this device. */
+export function isSaving(): boolean {
+  return outboxWrites > 0;
 }
 
 export function outboxSnapshot(): Op[] {
