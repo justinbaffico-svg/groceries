@@ -1,5 +1,7 @@
 # Groceries
 
+Created by Justin Baffico.
+
 A shared grocery list for one household. It keeps stores and aisles in the order you walk them, remembers where every item belongs, plans the week's meals, and keeps working in the back of the store when the signal drops. Each phone keeps its own copy and syncs queued edits when it reconnects.
 
 - **Try the demo:** [groceries-demo.baffico.me](https://groceries-demo.baffico.me) (sample list, no sign-up; your changes stay in your browser)
