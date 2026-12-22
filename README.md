@@ -1,4 +1,4 @@
-# Groceries
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/github/header-dark.svg"><img src="docs/github/header-light.svg" alt="Groceries"></picture>
 
 Created by Justin Baffico.
 
@@ -10,16 +10,19 @@ A shared grocery list for one household. It keeps stores and aisles in the order
 
 ![Three phone screens: the aisle-sorted list, the item picker, and the meal planner](docs/screenshots/phones-shopping.webp)
 
-![Desktop view with this week's list beside the meal library](docs/screenshots/desktop-list-and-meals.webp)
-
 ## What it does
 
 - **Aisle order.** Items appear in the order you walk the store. Add something new once, pick its aisle, and it goes there every time after.
 - **Meal planning.** Pick this week's meals and their ingredients land on the list, tagged with the meal that needs them. Meals you haven't made in a while float to the top.
 - **Offline first.** Every edit is saved on the device and queued. Check things off with no signal; the list syncs when the phone reconnects.
 - **Store mode.** Bigger rows, swipe to check off, pinned aisle names, and the screen stays on.
+
+  ![Store mode in the dark theme, with larger rows and the aisle name pinned above them](docs/screenshots/phone-store-mode-dark.webp)
+
 - **"List is ready" notifications.** Tell the other phones when the plan is done (needs HTTPS and your own server).
 - **Two-pane desktop view.** List on one side, meals or aisles on the other.
+
+  ![Desktop view with this week's list beside the meal library](docs/screenshots/desktop-list-and-meals.webp)
 
 There are no accounts. One server holds one household's list. You decide who can reach it (the guide uses Cloudflare Access with an email allowlist).
 

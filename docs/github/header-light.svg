@@ -1,0 +1,25 @@
+<svg xmlns="http:&#47;&#47;www.w3.org/2000/svg" width="1200" height="224" viewBox="0 0 1200 224">
+  <title>Groceries</title>
+  <rect width="1200" height="224" rx="28" fill="#f7f1e6"/>
+
+  <!-- Two items in the cart, one still on the list. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#dcae4a">
+      <circle cx="80" cy="72" r="16"/>
+      <circle cx="80" cy="112" r="16"/>
+    </g>
+    <path d="M73 72l5 6 11-12m-16 46 5 6 11-12" stroke="#3b2a48" stroke-width="5.5"/>
+    <path d="M112 72h64m-64 40h64" stroke="#6a4a7c" stroke-opacity=".55" stroke-width="12"/>
+    <circle cx="80" cy="152" r="13.5" stroke="#2a6c68" stroke-width="5.5"/>
+    <path d="M112 152h64" stroke="#2a6c68" stroke-width="12"/>
+  </g>
+  <text x="226" y="149" font-family="Georgia, 'Times New Roman', serif" font-size="106" font-weight="bold" letter-spacing="-1.5" fill="#3b2a48">Groceries</text>
+
+  <!-- The stepped mesa from the app icon and the empty list. -->
+  <circle cx="960" cy="89" r="54" fill="#dcae4a"/>
+  <path d="M817 84h45m-18-16h38m180-8h65m-30 16h52" fill="none" stroke="#dccdb6" stroke-width="7" stroke-linecap="round"/>
+  <path fill="#dccdb6" d="M764 224v-25q0-9 9-9h50v-23q0-9 9-9h41v-23q0-9 9-9h74q9 0 9 9v23h66v66Z"/>
+  <path fill="#6a4a7c" d="M910 224v-31q0-9 9-9h76v-33q0-9 9-9h47v-33q0-9 9-9h77q9 0 9 9v33h54v54a28 28 0 0 1-28 28Z"/>
+  <path fill="#2a6c68" d="M698 224v-11q0-8 8-8h92v-17q0-8 8-8h52q8 0 8 8v17h94q8 0 8 8v11Z"/>
+  <path fill="#3b2a48" d="M1032 224v-23q0-9 9-9h60v-19q0-9 9-9h90v32a28 28 0 0 1-28 28Z"/>
+</svg>
